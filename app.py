@@ -8,9 +8,9 @@ st.title("Develop by Arun kumar maurya")
 
 load_dotenv()
 
-API_KEY = os.getenv("TMDB_API_KEY")
+API_KEY = st.secrets.get("TMDB_API_KEY") or os.getenv("TMDB_API_KEY")
 
-print(API_KEY[:6])
+
 
 def fetch_poster(movie_id):
     url = f'https://api.themoviedb.org/3/movie/{movie_id}?api_key={API_KEY}&language=en-US'
