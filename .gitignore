@@ -1,0 +1,19 @@
+# Environment variables
+venv/
+.env
+
+# Python environment (if needed later)
+movie/
+venv/
+__pycache__/
+
+# IDE settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/

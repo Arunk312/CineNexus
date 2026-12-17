@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineNexus - Find your next movie</title>
+  <meta name="description" content="Search a movie and CineNexus recommends 5 similar ones. Browse by year and genre.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./" aria-label="CineNexus home">Cine<span>Nexus</span></a>
+  </header>
+
+  <div class="layout">
+    <aside class="panel" aria-labelledby="yearTitle">
+      <h2 id="yearTitle">Movies by year</h2>
+      <select id="year" aria-label="Release year"></select>
+      <ul id="yearList" class="rows"></ul>
+    </aside>
+
+    <main>
+      <div class="searchbar">
+        <div class="search">
+          <input id="q" type="search" placeholder="Type a movie name..." autocomplete="off" aria-label="Search movies">
+          <ul id="sugg" role="listbox" hidden></ul>
+        </div>
+        <button id="go" class="go">Recommend</button>
+      </div>
+
+      <div id="results">
+        <section class="welcome">
+          <h1>Pick one movie you love.<br>We'll find five more.</h1>
+          <p class="sub">Search above and press Recommend, or choose a movie from the year and genre lists.</p>
+        </section>
+      </div>
+    </main>
+
+    <aside class="panel" aria-labelledby="genreTitle">
+      <h2 id="genreTitle">Movies by genre: <span id="genreName">Action</span></h2>
+      <div id="genres" class="chips"></div>
+      <ul id="genreList" class="rows"></ul>
+    </aside>
+  </div>
+
+  <script>
+    if (location.protocol === "file:") document.getElementById("results").insertAdjacentHTML("afterbegin",
+      '<p class="status error">Open this site through a server (Netlify, or run "python -m http.server" inside the frontend folder). Double-clicking index.html blocks the JavaScript.</p>');
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
